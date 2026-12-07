@@ -1,0 +1,4 @@
+__pycache__/
+venv/
+issues.db
+static/uploads/*

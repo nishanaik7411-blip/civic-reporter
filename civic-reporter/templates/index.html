@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reported issues</h1>
+<p class="filters"><a href="/">All</a>
+{% for s in statuses %}<a href="/?status={{ s|urlencode }}">{{ s }}</a>{% endfor %}</p>
+{% for i in issues %}
+<article class="{{ i.status.split()[0]|lower }}">
+  <h2>{{ i.title }}</h2>
+  <p><strong>{{ i.status }}</strong>, {{ i.category }} at {{ i.location }}, {{ i.created }}</p>
+  <p>{{ i.description }}</p>
+  {% if i.photo %}<img src="{{ url_for('static', filename='uploads/' + i.photo) }}" alt="Photo of {{ i.title }}">{% endif %}
+  {% if session.admin %}
+  <form method="post" action="{{ url_for('set_status', issue_id=i.id) }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <select name="status">{% for s in statuses %}<option {% if s == i.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+    <button>Update status</button>
+  </form>
+  {% endif %}
+</article>
+{% else %}
+<p>No issues here yet. <a href="/report">Report one</a>.</p>
+{% endfor %}
+{% endblock %}

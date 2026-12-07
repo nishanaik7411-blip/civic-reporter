@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Report an issue</h1>
+<form method="post" enctype="multipart/form-data" class="stack">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <label>Title <input name="title" required maxlength="100"></label>
+  <label>Category <select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <label>Location <input name="location" required maxlength="150"></label>
+  <label>Description <textarea name="description" rows="4"></textarea></label>
+  <label>Photo (optional) <input type="file" name="photo" accept=".jpg,.jpeg,.png"></label>
+  <button>Report issue</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #eef1f3; color: #1d2b36; }
+header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding: 16px; background: #1d2b36; border-bottom: 6px solid #f2b705; }
+header a { color: #fff; margin-right: 12px; }
+.brand { font-weight: 700; text-decoration: none; }
+main { max-width: 700px; margin: auto; padding: 16px; }
+article { background: #fff; padding: 12px 16px; margin-bottom: 12px; border-left: 8px solid #c8452d; }
+article.in { border-color: #f2b705; }
+article.resolved { border-color: #2e7d4f; }
+img { max-width: 100%; }
+.filters a { margin-right: 12px; }
+.stack, .stack label { display: flex; flex-direction: column; gap: 6px; }
+.stack { gap: 14px; }
+input, select, textarea, button { font: inherit; padding: 8px; }
+button { background: #1d2b36; color: #fff; border: 0; cursor: pointer; }
+.msg { background: #fff3c4; padding: 10px; }
